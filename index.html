@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ExportLab · Rede de Consultores e Auditores de Sistemas de Gestão</title>
+<style>
+  :root{
+    --ink:#0e1f33; --ink2:#3a4a5e; --muted:#6b7787; --paper:#ffffff;
+    --bg:#f3f6fb; --line:#e4eaf2; --line2:#d6deea;
+    --accent:#3f8ccc; --accent-d:#2f6ea8; --navy:#1c3b5e;
+    --shadow:0 16px 40px rgba(14,31,51,.10); --shadow-s:0 8px 22px rgba(14,31,51,.07);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;line-height:1.65;font-size:16.5px}
+  h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:600;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--accent-d)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:inline-flex;align-items:center}
+  .brandlogo{height:38px;width:auto;display:block}
+  .brandfallback{font-family:Georgia,serif;font-size:24px;font-weight:600;color:var(--navy)}
+  .brandfallback b{color:var(--accent)}
+  .navlinks{display:flex;gap:30px;align-items:center;font-size:14.5px;color:var(--ink2)}
+  .navlinks a:hover{color:var(--accent)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;font-weight:600;padding:13px 26px;border-radius:4px;font-size:14.5px;border:none;cursor:pointer;font-family:inherit;transition:background .15s,transform .12s}
+  .btn:hover{background:var(--accent-d);transform:translateY(-1px)}
+  .btn.dark{background:var(--navy)}.btn.dark:hover{background:#142b45}
+  .btn.line{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+  .btn.line:hover{background:rgba(255,255,255,.1)}
+  @media(max-width:860px){.navlinks{display:none}}
+
+  /* HERO (centered) */
+  header.hero{background:linear-gradient(160deg,#0e1f33 0%,#163457 70%,#1c3b5e 100%);color:#fff;padding:92px 0 92px;text-align:center;border-bottom:4px solid var(--accent)}
+  header.hero .eyebrow{color:#9fc8ec}
+  h1{font-size:50px;line-height:1.08;margin:18px auto 22px;max-width:880px;color:#fff;font-weight:600}
+  .hero p.sub{font-size:20px;color:#cdd9e6;max-width:680px;margin:0 auto 32px;line-height:1.6}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+  .stats{display:flex;gap:0;justify-content:center;flex-wrap:wrap;margin:56px auto 0;max-width:860px;border-top:1px solid rgba(255,255,255,.16)}
+  .stat{flex:1;min-width:200px;padding:30px 20px 0}
+  .stat+ .stat{border-left:1px solid rgba(255,255,255,.16)}
+  .stat .n{font-family:Georgia,serif;font-size:34px;color:#fff}
+  .stat .l{font-size:13.5px;color:#9fb2c4;margin-top:4px}
+  @media(max-width:760px){h1{font-size:34px}.hero p.sub{font-size:17px}header.hero{padding:60px 0}.stat+.stat{border-left:none;border-top:1px solid rgba(255,255,255,.16)}}
+
+  /* AREAS bar */
+  .areas{background:#0b1a2c;color:#aebfd1;padding:22px 0}
+  .areas .wrap{display:flex;flex-wrap:wrap;gap:10px 14px;justify-content:center}
+  .areas .x{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);padding:7px 15px;border-radius:30px;font-size:13.5px}
+
+  /* SECTIONS (centered heads) */
+  section.block{padding:84px 0}
+  .head{max-width:740px;margin:0 auto 50px;text-align:center}
+  h2{font-size:35px;line-height:1.14;margin:14px 0 0;color:var(--ink)}
+  .lead{font-size:18px;color:var(--ink2);margin:16px auto 0;max-width:680px}
+  .alt{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+  /* CARDS (symmetric, centered) */
+  .grid{display:grid;gap:22px;justify-content:center}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:30px 26px;box-shadow:var(--shadow-s);text-align:center;transition:transform .14s ease,box-shadow .14s;display:flex;flex-direction:column;align-items:center}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .bar{width:38px;height:3px;background:var(--accent);border-radius:3px;margin-bottom:16px}
+  .card h3{font-size:18px;margin:0 0 8px;color:var(--navy)}
+  .card p{margin:0;color:var(--ink2);font-size:15px}
+  @media(max-width:920px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:680px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+  /* COMPARE (symmetric two cards) */
+  .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:920px;margin:0 auto}
+  .col{border-radius:16px;padding:30px 30px 24px;box-shadow:var(--shadow-s)}
+  .col.solo{background:var(--paper);border:1px solid var(--line)}
+  .col.net{background:var(--navy);color:#fff}
+  .col h3{text-align:center;margin:0 0 16px;font-size:20px}
+  .col.solo h3{color:var(--muted)}.col.net h3{color:#9fc8ec}
+  .col ul{list-style:none;margin:0;padding:0}
+  .col li{padding:11px 0 11px 28px;position:relative;font-size:15px;border-bottom:1px solid var(--line)}
+  .col.net li{border-bottom-color:rgba(255,255,255,.12);color:#cdd9e6}
+  .col li:last-child{border-bottom:none}
+  .col li::before{position:absolute;left:0;top:11px;font-weight:800}
+  .col.solo li::before{content:"\2013";color:var(--muted)}
+  .col.net li::before{content:"\2713";color:var(--accent)}
+  @media(max-width:680px){.compare{grid-template-columns:1fr}}
+
+  /* STEPS (symmetric, centered cards) */
+  .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .stp{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:24px 18px;text-align:center;box-shadow:var(--shadow-s)}
+  .stp .no{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--bg);border:1px solid var(--line2);font-family:Georgia,serif;font-size:20px;color:var(--accent-d);margin-bottom:14px}
+  .stp h4{font-family:Georgia,serif;font-size:16px;margin:0 0 6px;font-weight:600;color:var(--navy)}
+  .stp p{margin:0;font-size:13.5px;color:var(--ink2)}
+  @media(max-width:920px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+  /* LADDER (symmetric) */
+  .ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .rung{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:26px 22px;text-align:center;box-shadow:var(--shadow-s)}
+  .rung .lv{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-d);font-weight:700}
+  .rung h4{font-family:Georgia,serif;font-size:19px;margin:8px 0 6px;font-weight:600;color:var(--navy)}
+  .rung p{margin:0;font-size:14.5px;color:var(--ink2)}
+  @media(max-width:760px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:440px){.ladder{grid-template-columns:1fr}}
+
+  /* FAQ (centered column) */
+  .faq{max-width:820px;margin:0 auto;border-top:1px solid var(--line2)}
+  .qa{border-bottom:1px solid var(--line)}
+  .qa button{width:100%;text-align:left;background:none;border:none;padding:22px 0;font-family:Georgia,serif;font-size:19px;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:center}
+  .qa .pm{color:var(--accent);font-size:24px;flex:0 0 auto;font-family:-apple-system,sans-serif}
+  .qa .ans{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink2);font-size:15.5px}
+  .qa .ans div{padding:0 0 24px}
+  .qa.open .ans{max-height:360px}
+
+  /* CTA (centered) */
+  .ctaband{background:var(--navy);color:#fff;border-radius:20px;padding:54px;max-width:760px;margin:0 auto;text-align:center;box-shadow:var(--shadow);border-top:4px solid var(--accent)}
+  .ctaband h2{color:#fff;margin:12px 0 14px}
+  .ctaband p{color:#cdd9e6;font-size:16px;max-width:560px;margin:0 auto}
+  form{display:grid;gap:14px;margin:26px auto 0;max-width:560px;text-align:left}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  input,select,textarea{width:100%;padding:13px 15px;border-radius:6px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font-size:14.5px;font-family:inherit}
+  input::placeholder,textarea::placeholder{color:#9fb2c4}
+  select option{color:#0e1f33}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  .formnote{font-size:12px;color:#9fb2c4;text-align:center}
+  @media(max-width:560px){.ctaband{padding:34px 22px}.frow{grid-template-columns:1fr}}
+
+  /* FOOTER (centered) */
+  footer{background:#0b1a2c;color:#9fb2c4;padding:54px 0 30px;text-align:center;font-size:14.5px}
+  .footlogo{height:34px;margin-bottom:6px}
+  .footfallback{font-family:Georgia,serif;font-size:22px;color:#fff}
+  .footfallback b{color:#7fb6e0}
+  footer .links{margin:18px 0 6px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
+  footer a:hover{color:#fff}
+  .legal{border-top:1px solid rgba(255,255,255,.1);margin-top:26px;padding-top:18px;font-size:12px;color:#5d6b7a}
+
+  /* INSTALACOES */
+  .facilities{background:#0e1f33}
+  .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:980px;margin:0 auto}
+  .gallery figure{margin:0;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);background:#11212f}
+  .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+  .gallery figcaption{padding:12px 16px;font-size:13.5px;color:#cdd9e6;text-align:center}
+  @media(max-width:680px){.gallery{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#topo" class="brand" aria-label="ExportLab">
+      <img src="assets/logo-exportlab.png" alt="ExportLab" class="brandlogo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="brandfallback" style="display:none">Export<b>Lab</b></span>
+    </a>
+    <div class="navlinks">
+      <a href="#quem">Quem somos</a>
+      <a href="#oferta">O que oferecemos</a>
+      <a href="#vantagem">A vantagem</a>
+      <a href="#instalacoes">Instalações</a>
+      <a href="#como">Como funciona</a>
+      <a href="#faq">FAQ</a>
+      <a href="#candidatura" class="btn">Candidata-te</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap">
+    <div class="eyebrow">Rede de Consultores e Auditores</div>
+    <h1>Cresce na consultoria de sistemas de gestão e sustentabilidade</h1>
+    <p class="sub">Junta-te à rede ExportLab. Damos-te marca, método DQS, formação e estrutura. Tu fazes o que sabes melhor: consultoria e auditoria.</p>
+    <div class="cta-row">
+      <a href="#candidatura" class="btn">Quero candidatar-me</a>
+      <a href="#oferta" class="btn line">O que oferecemos</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n">65% a 90%</div><div class="l">dos honorários ficam para o consultor</div></div>
+      <div class="stat"><div class="n">DQS</div><div class="l">método de uma certificadora internacional</div></div>
+      <div class="stat"><div class="n">Portefólio</div><div class="l">amplo leque de normas e esquemas</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="areas">
+  <div class="wrap">
+    <span class="x">Qualidade</span>
+    <span class="x">Ambiente</span>
+    <span class="x">Segurança e saúde no trabalho</span>
+    <span class="x">Energia</span>
+    <span class="x">Segurança alimentar</span>
+    <span class="x">Segurança da informação e cibersegurança</span>
+    <span class="x">Continuidade de negócio</span>
+    <span class="x">Responsabilidade social</span>
+    <span class="x">Sustentabilidade e ESG</span>
+    <span class="x">e todo o portefólio DQS</span>
+  </div>
+</div>
+
+<!-- QUEM SOMOS -->
+<section class="block" id="quem">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Quem somos</div>
+      <h2>Uma plataforma feita para quem vive de consultoria</h2>
+      <p class="lead">A ExportLab reúne consultores e auditores independentes numa só estrutura, com a chancela da Angola Global Hub, Channel Partner exclusivo da DQS em Angola. Pomos ao teu dispor o que normalmente só as grandes casas têm, para te dedicares ao que importa: o cliente.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="bar"></div><h3>Marca e credibilidade</h3><p>Trabalhas sob uma marca e o método de uma certificadora internacional, e não a partir de um nome individual.</p></div>
+      <div class="card"><div class="bar"></div><h3>Estrutura pronta</h3><p>Escritório, tecnologia e estrutura operacional. Sem investires em instalações nem em sistemas.</p></div>
+      <div class="card"><div class="bar"></div><h3>Uma comunidade</h3><p>Uma rede de pares, com partilha de mandatos maiores e equipas para projetos complexos.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section class="block alt" id="oferta">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">O que oferecemos</div>
+      <h2>Tudo o que precisas para trabalhar e crescer</h2>
+      <p class="lead">Uma estrutura completa, que tira do teu caminho tudo o que não é consultoria.</p>
+    </div>
+    <div class="grid g4">
+      <div class="card"><div class="bar"></div><h3>Geração de procura</h3><p>A marca gera leads que partilhamos com a rede, a somar ao negócio que tu trazes.</p></div>
+      <div class="card"><div class="bar"></div><h3>Método DQS</h3><p>Metodologia, modelos e conhecimento de uma certificadora internacional.</p></div>
+      <div class="card"><div class="bar"></div><h3>Academia</h3><p>Formação que prepara os juniores e mantém os seniores na frente.</p></div>
+      <div class="card"><div class="bar"></div><h3>Retaguarda</h3><p>Contratos, faturação, CRM e parte jurídica tratados pela plataforma.</p></div>
+      <div class="card"><div class="bar"></div><h3>Remuneração justa</h3><p>Ficas com a maior parte dos honorários, até 90%, conforme o teu plano.</p></div>
+      <div class="card"><div class="bar"></div><h3>Progressão</h3><p>Uma carreira com degraus claros, do júnior ao sócio de área.</p></div>
+      <div class="card"><div class="bar"></div><h3>Autonomia</h3><p>Trabalhas como profissional independente, ao teu ritmo.</p></div>
+      <div class="card"><div class="bar"></div><h3>Amplo leque de áreas</h3><p>Da qualidade ao ESG, da segurança alimentar à cibersegurança.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VANTAGEM -->
+<section class="block" id="vantagem">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">A vantagem para ti</div>
+      <h2>Sozinho ou na rede: a diferença</h2>
+      <p class="lead">A angariação continua a ser tua, mas deixa de ser tudo o que fazes. Ganhas tempo para o que te faz crescer.</p>
+    </div>
+    <div class="compare">
+      <div class="col solo">
+        <h3>A trabalhar sozinho</h3>
+        <ul>
+          <li>Procurar todo o negócio sem apoio</li>
+          <li>Vender só com o teu nome</li>
+          <li>Pagar e gerir ferramentas e escritório</li>
+          <li>Tratar de contratos, faturas e cobranças</li>
+          <li>Formar-te por tua conta</li>
+          <li>Recusar projetos grandes por falta de equipa</li>
+        </ul>
+      </div>
+      <div class="col net">
+        <h3>Na rede ExportLab</h3>
+        <ul>
+          <li>Leads da marca, a somar ao teu negócio</li>
+          <li>Vendes com uma marca e o método DQS</li>
+          <li>Usas a estrutura e os sistemas da rede</li>
+          <li>A retaguarda trata da administração</li>
+          <li>Academia e mentoria à disposição</li>
+          <li>Equipas da rede para os mandatos maiores</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALACOES -->
+<section class="block facilities" id="instalacoes">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow" style="color:#9fc8ec">Onde vais trabalhar</div>
+      <h2 style="color:#fff">Um endereço de prestígio: Zenith Towers, Talatona</h2>
+      <p class="lead" style="color:#cdd9e6">Trabalhas a partir de um dos endereços empresariais de maior prestígio de Luanda. Espaço de coworking, salas de reunião e de formação e estúdio de podcast, tudo à tua disposição.</p>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/coworking.jpg" alt="Espaço de coworking"><figcaption>Espaço de coworking</figcaption></figure>
+      <figure><img src="assets/sala-reunioes.jpg" alt="Sala de reuniões"><figcaption>Sala de reuniões</figcaption></figure>
+      <figure><img src="assets/sala-formacao.jpg" alt="Sala de formação"><figcaption>Sala de formação</figcaption></figure>
+      <figure><img src="assets/estudio-podcast.jpg" alt="Estúdio de podcast"><figcaption>Estúdio de podcast</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="block alt" id="como">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Como funciona</div>
+      <h2>Da candidatura à carteira de clientes</h2>
+    </div>
+    <div class="steps">
+      <div class="stp"><div class="no">1</div><h4>Candidatura</h4><p>Contas-nos a tua experiência e a tua área.</p></div>
+      <div class="stp"><div class="no">2</div><h4>Seleção</h4><p>Avaliamos o teu perfil e o ajuste à rede.</p></div>
+      <div class="stp"><div class="no">3</div><h4>Academia</h4><p>Integração no método DQS e nas ferramentas.</p></div>
+      <div class="stp"><div class="no">4</div><h4>Arranque</h4><p>Combinas os nossos leads com o teu negócio.</p></div>
+      <div class="stp"><div class="no">5</div><h4>Progressão</h4><p>Sobes de nível e podes liderar uma área.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARREIRA -->
+<section class="block" id="carreira">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Carreira</div>
+      <h2>Uma escada clara, com mais valor em cada degrau</h2>
+      <p class="lead">Quer estejas a começar, quer já sejas experiente, há um lugar e um caminho para ti.</p>
+    </div>
+    <div class="ladder">
+      <div class="rung"><div class="lv">Nível 1</div><h4>Consultor Júnior</h4><p>Implementação e documentação com acompanhamento.</p></div>
+      <div class="rung"><div class="lv">Nível 2</div><h4>Consultor Sénior</h4><p>Lidera mandatos e gere o cliente. Melhor repartição.</p></div>
+      <div class="rung"><div class="lv">Nível 3</div><h4>Auditor-Líder e Formador</h4><p>Auditorias internas, formação e mentoria.</p></div>
+      <div class="rung"><div class="lv">Nível 4</div><h4>Sócio de Área</h4><p>Lidera uma área ou província, com partilha de resultados.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFIL -->
+<section class="block alt" id="perfil">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Para quem é</div>
+      <h2>Procuramos pessoas como tu</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><div class="bar"></div><h3>Quem está a começar</h3><p>Recém-formados ou jovens profissionais de engenharia, gestão ou ambiente, com vontade de crescer.</p></div>
+      <div class="card"><div class="bar"></div><h3>Profissionais experientes</h3><p>Consultores e auditores com carteira própria, que querem marca e escala sem perder autonomia.</p></div>
+      <div class="card"><div class="bar"></div><h3>Especialistas de área</h3><p>Quem domina segurança alimentar, cibersegurança, energia ou ESG e quer liderar um vertical.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block" id="faq">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Perguntas frequentes</div>
+      <h2>Tudo o que costumam perguntar</h2>
+    </div>
+    <div class="faq">
+      <div class="qa"><button>Recebo clientes garantidos?<span class="pm">+</span></button><div class="ans"><div>Não. A marca gera leads que partilhamos com a rede, mas cada consultor também traz e angaria o seu negócio. É uma parceria: tu trazes mercado, nós multiplicamos o teu alcance.</div></div></div>
+      <div class="qa"><button>Sou obrigado a trabalhar em exclusivo?<span class="pm">+</span></button><div class="ans"><div>Trabalhas como profissional independente. Quanto mais trabalhas com a rede, mais ganhas e mais cresces nela.</div></div></div>
+      <div class="qa"><button>Como sou remunerado?<span class="pm">+</span></button><div class="ans"><div>Ficas com a maior parte dos honorários de cada trabalho, conforme o teu plano e a tua produção, até 90%. A repartição melhora à medida que sobes de nível.</div></div></div>
+      <div class="qa"><button>Que formação recebo?<span class="pm">+</span></button><div class="ans"><div>Entras na academia da rede, com o método DQS e as ferramentas. Os juniores trabalham com acompanhamento até estarem prontos para liderar.</div></div></div>
+      <div class="qa"><button>Em que áreas posso trabalhar?<span class="pm">+</span></button><div class="ans"><div>Num leque alargado: qualidade, ambiente, segurança, energia, segurança alimentar, cibersegurança, continuidade de negócio, responsabilidade social, ESG, e demais normas do portefólio DQS.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CANDIDATURA -->
+<section class="block alt" id="candidatura">
+  <div class="wrap">
+    <div class="ctaband">
+      <div class="eyebrow" style="color:#9fc8ec">Candidatura</div>
+      <h2>Pronto para dar o próximo passo?</h2>
+      <p>Preenche o formulário e a nossa equipa entra em contacto. Sem compromisso.</p>
+      <form id="candForm">
+        <div class="frow">
+          <input type="text" id="nome" placeholder="Nome completo" required>
+          <input type="tel" id="tel" placeholder="Telefone">
+        </div>
+        <input type="email" id="email" placeholder="Email" required>
+        <div class="frow">
+          <select id="nivel">
+            <option value="">Nível de experiência</option>
+            <option>A começar / júnior</option>
+            <option>Experiente / sénior</option>
+            <option>Especialista de área</option>
+          </select>
+          <select id="area">
+            <option value="">Área principal</option>
+            <option>Qualidade</option>
+            <option>Ambiente</option>
+            <option>Segurança e saúde no trabalho</option>
+            <option>Energia</option>
+            <option>Segurança alimentar</option>
+            <option>Segurança da informação e cibersegurança</option>
+            <option>Sustentabilidade e ESG</option>
+            <option>Outra</option>
+          </select>
+        </div>
+        <textarea id="msg" rows="3" placeholder="Conta-nos um pouco sobre ti (opcional)"></textarea>
+        <button type="submit" class="btn" style="justify-self:center">Enviar candidatura</button>
+        <div class="formnote">Também podes falar connosco: info@angolaglobalhub.ao · +244 929 106 062</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="assets/logo-exportlab-branco.png" alt="ExportLab" class="footlogo" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-block'">
+    <span class="footfallback" style="display:none">Export<b>Lab</b></span>
+    <div class="links">
+      <a href="#quem">Quem somos</a>
+      <a href="#oferta">O que oferecemos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#candidatura">Candidatura</a>
+    </div>
+    <div>Zenith Towers, Talatona, Luanda · <a href="mailto:info@angolaglobalhub.ao">info@angolaglobalhub.ao</a> · <a href="https://wa.me/244929106062" target="_blank" rel="noopener">+244 929 106 062</a></div>
+    <div class="legal">ExportLab, com a chancela da Angola Global Hub. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.qa button').forEach(function(b){
+    b.addEventListener('click', function(){
+      var qa=b.parentElement, open=qa.classList.contains('open');
+      document.querySelectorAll('.qa').forEach(function(x){x.classList.remove('open');x.querySelector('.pm').textContent='+';});
+      if(!open){qa.classList.add('open');qa.querySelector('.pm').textContent='−';}
+    });
+  });
+  document.getElementById('candForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var g=function(id){return document.getElementById(id).value;};
+    var corpo='Nome: '+g('nome')+'%0D%0AEmail: '+g('email')+'%0D%0ATelefone: '+g('tel')+'%0D%0ANivel: '+g('nivel')+'%0D%0AArea: '+g('area')+'%0D%0AMensagem: '+g('msg');
+    window.location.href='mailto:info@angolaglobalhub.ao?subject='+encodeURIComponent('Candidatura a consultor - '+g('nome'))+'&body='+corpo;
+  });
+</script>
+</body>
+</html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                 
